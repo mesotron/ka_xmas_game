@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ouija - Manual Contact Mode</title>
+    <style>
+        body, html {
+            margin: 0; padding: 0; width: 100%; height: 100%;
+            overflow: hidden; background-color: #000;
+            display: flex; justify-content: center; align-items: center;
+        }
+
+        #game-container {
+            position: relative;
+            width: 100vw; height: 100vh;
+            display: flex; justify-content: center; align-items: center;
+        }
+
+        #bg-image {
+            max-width: 100%; max-height: 100%;
+            object-fit: contain; display: block;
+            user-select: none;
+            -webkit-user-drag: none;
+        }
+
+        .nav-btn {
+            position: absolute; bottom: 20px;
+            width: 80px; cursor: pointer; z-index: 100;
+            user-select: none;
+        }
+        
+        #back-btn { left: 20px; }
+        #next-btn { right: 20px; }
+        
+        /* Centered Refresh Button */
+        #refresh-btn { 
+            left: 50%; 
+            transform: translateX(-50%); 
+            display: none; 
+        }
+
+        #minigame-layer {
+            position: absolute; top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none; 
+        }
+
+        #ouija-pointer {
+            position: absolute;
+            cursor: pointer;
+            pointer-events: auto;
+            user-select: none;
+            -webkit-user-drag: none;
+            touch-action: none;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+<div id="game-container">
+    <img id="bg-image" src="" alt="Scene Background" draggable="false">
+    
+    <img id="back-btn" class="nav-btn" src="images/back_button.png" onclick="game.prevScene()" draggable="false">
+    <img id="refresh-btn" class="nav-btn" src="images/refresh_button.png" onclick="game.restartSequence()" draggable="false">
+    <img id="next-btn" class="nav-btn" src="images/next_button.png" onclick="game.nextScene()" draggable="false">
+
+    <div id="minigame-layer">
+        <img id="ouija-pointer" src="images/ouija_pointer_reduced.png" draggable="false">
+    </div>
+</div>
+
+<script>
+const letterCoords = {
+    A: { x: 20.9, y: 51.4 }, B: { x: 26.3, y: 46.1 }, C: { x: 31.9, y: 42.5 },
+    D: { x: 36.0, y: 39.5 }, E: { x: 42.3, y: 36.1 }, F: { x: 46.4, y: 35.4 },
+    G: { x: 51.2, y: 35.4 }, H: { x: 56.9, y: 36.5 }, I: { x: 62.6, y: 37.7 },
+    J: { x: 67.5, y: 40.4 }, K: { x: 72.6, y: 44.5 }, L: { x: 75.8, y: 48.7 },
+    M: { x: 81.0, y: 53.5 }, N: { x: 21.8, y: 64.5 }, O: { x: 27.0, y: 60.6 },
+    P: { x: 31.7, y: 56.0 }, Q: { x: 37.1, y: 53.1 }, R: { x: 41.9, y: 52.2 },
+    S: { x: 46.4, y: 51.8 }, T: { x: 51.1, y: 51.4 }, U: { x: 55.9, y: 52.5 },
+    V: { x: 60.9, y: 54.4 }, W: { x: 65.6, y: 57.5 }, X: { x: 69.6, y: 59.9 },
+    Y: { x: 74.0, y: 62.2 }, Z: { x: 77.2, y: 67.3 },
+    GOODBYE_START: { x: 36.4, y: 85.5 },
+    GOODBYE_END:   { x: 60.1, y: 84.8 }
+};
+
+const scenes = [
+    { type: 'static', image: 'images/image_1.png' },
+    { type: 'static', image: 'images/image_2.png' },
+    { type: 'static', image: 'images/image_3.png' },
+    { type: 'minigame', image: 'images/ouija_board.png', gameId: 'ouija', message: "HELLO THERE" }
+];
+
+const game = {
+    currentIndex: 0,
+    isMouseDown: false,
+    isMouseOverPointer: false,
+    hasStartedSequence: false,
+    speed: 150, 
+    dwellTime: 100,
+    
+    init() {
+        this.bg = document.getElementById('bg-image');
+        this.nextBtn = document.getElementById('next-btn');
+        this.backBtn = document.getElementById('back-btn');
+        this.refreshBtn = document.getElementById('refresh-btn');
+        this.pointer = document.getElementById('ouija-pointer');
+        
+        window.addEventListener('mousedown', (e) => {
+            if (e.target.id === 'ouija-pointer') e.preventDefault();
+            this.isMouseDown = true; 
+            this.checkInitialStart();
+        });
+
+        window.addEventListener('mouseup', () => this.isMouseDown = false);
+        this.pointer.addEventListener('mouseenter', () => this.isMouseOverPointer = true);
+        this.pointer.addEventListener('mouseleave', () => this.isMouseOverPointer = false);
+
+        this.pointer.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            this.isMouseDown = true;
+            this.isMouseOverPointer = true;
+            this.checkInitialStart();
+        });
+        this.pointer.addEventListener('touchend', () => {
+            this.isMouseDown = false;
+            this.isMouseOverPointer = false;
+        });
+
+        window.addEventListener('resize', () => this.updateLayout());
+        this.bg.addEventListener('click', () => {
+            if (scenes[this.currentIndex].type === 'static') this.nextScene();
+        });
+
+        this.render();
+    },
+
+    checkInitialStart() {
+        if (scenes[this.currentIndex].gameId === 'ouija' && 
+            this.isMouseDown && this.isMouseOverPointer && !this.hasStartedSequence) {
+            this.hasStartedSequence = true;
+            this.runSequence(scenes[this.currentIndex].message);
+        }
+    },
+
+    updateLayout() {
+        if (scenes[this.currentIndex].gameId === 'ouija') {
+            const bgRect = this.bg.getBoundingClientRect();
+            this.pointer.style.width = (bgRect.width * 0.15) + 'px';
+        }
+    },
+
+    centerPointer() {
+        const bgRect = this.bg.getBoundingClientRect();
+        const pRect = this.pointer.getBoundingClientRect();
+        this.pointer.style.left = (bgRect.left + bgRect.width/2 - pRect.width/2) + 'px';
+        this.pointer.style.top = (bgRect.top + bgRect.height/2 - pRect.height/2) + 'px';
+    },
+
+    render() {
+        const scene = scenes[this.currentIndex];
+        this.bg.src = scene.image;
+        this.hasStartedSequence = false;
+        this.isMouseDown = false;
+        this.isMouseOverPointer = false;
+        this.refreshBtn.style.display = 'none';
+
+        this.backBtn.style.display = (this.currentIndex > 0) ? 'block' : 'none';
+        this.nextBtn.style.display = (scene.type === 'static') ? 'block' : 'none';
+
+        if (scene.gameId === 'ouija') {
+            this.pointer.style.display = 'block';
+            this.bg.onload = () => {
+                this.updateLayout();
+                this.centerPointer();
+            };
+        } else {
+            this.pointer.style.display = 'none';
+        }
+    },
+
+    restartSequence() {
+        this.hasStartedSequence = false;
+        this.refreshBtn.style.display = 'none';
+        this.centerPointer();
+    },
+
+    async checkContact() {
+        while (!(this.isMouseDown && this.isMouseOverPointer)) {
+            await new Promise(r => setTimeout(r, 50));
+        }
+    },
+
+    async moveTo(targetPctX, targetPctY) {
+        while (true) {
+            await this.checkContact();
+            const bgRect = this.bg.getBoundingClientRect();
+            const pRect = this.pointer.getBoundingClientRect();
+
+            const destX = bgRect.left + (targetPctX / 100 * bgRect.width) - (pRect.width / 2);
+            const destY = bgRect.top + (targetPctY / 100 * bgRect.height) - (pRect.height / 2);
+            const curX = parseFloat(this.pointer.style.left);
+            const curY = parseFloat(this.pointer.style.top);
+
+            const dx = destX - curX;
+            const dy = destY - curY;
+            const distance = Math.sqrt(dx * dx + dy * dy);
+
+            if (distance < 4) {
+                this.pointer.style.left = destX + 'px';
+                this.pointer.style.top = destY + 'px';
+                break; 
+            }
+
+            const moveStep = this.speed / 60; 
+            const angle = Math.atan2(dy, dx);
+            this.pointer.style.left = (curX + Math.cos(angle) * moveStep) + 'px';
+            this.pointer.style.top = (curY + Math.sin(angle) * moveStep) + 'px';
+            await new Promise(r => requestAnimationFrame(r));
+        }
+    },
+
+    async bounce() {
+        const startY = parseFloat(this.pointer.style.top);
+        for (let i = 0; i < 20; i++) {
+            await this.checkContact();
+            const offset = Math.sin((i / 20) * Math.PI) * 25;
+            this.pointer.style.top = (startY - offset) + 'px';
+            await new Promise(r => requestAnimationFrame(r));
+        }
+        this.pointer.style.top = startY + 'px';
+    },
+
+    async runSequence(text) {
+        const chars = text.toUpperCase().replace(/\s/g, '').split('');
+        for (let i = 0; i < chars.length; i++) {
+            const char = chars[i];
+            const target = letterCoords[char];
+            if (target) {
+                await this.moveTo(target.x, target.y);
+                const startDwell = Date.now();
+                while (Date.now() - startDwell < this.dwellTime) {
+                    await this.checkContact();
+                    await new Promise(r => setTimeout(r, 10));
+                }
+                if (i < chars.length - 1 && chars[i+1] === char) {
+                    await this.bounce();
+                }
+            }
+        }
+        await this.moveTo(letterCoords.GOODBYE_START.x, letterCoords.GOODBYE_START.y);
+        await this.moveTo(letterCoords.GOODBYE_END.x, letterCoords.GOODBYE_END.y);
+        
+        // Show navigation options
+        this.nextBtn.style.display = 'block';
+        this.refreshBtn.style.display = 'block';
+    },
+
+    nextScene() { if (this.currentIndex < scenes.length - 1) { this.currentIndex++; this.render(); } },
+    prevScene() { if (this.currentIndex > 0) { this.currentIndex--; this.render(); } }
+};
+
+window.onload = () => game.init();
+</script>
+</body>
+</html>

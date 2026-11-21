@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Katherine and Alexis' Christmas Adventure</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="game-container">
+    <img id="bg-image" src="" alt="Scene Background" draggable="false">
+    
+    <img id="back-btn" class="nav-btn" src="images/back_button.png" onclick="Game.prevScene()" draggable="false">
+    <img id="refresh-btn" class="nav-btn" src="images/refresh_button.png" onclick="Game.restartScene()" draggable="false">
+    <img id="next-btn" class="nav-btn" src="images/next_button.png" onclick="Game.nextScene()" draggable="false">
+
+    <div id="minigame-layer">
+        <img id="ouija-instructions" class="overlay-img" src="images/ouija_instructions.png" draggable="false">
+        <img id="ouija-pointer" src="images/ouija_pointer_reduced.png" draggable="false">
+        
+        <img id="rubbish-commentary" class="overlay-img" src="images/junkheap_commentary.png" draggable="false">
+
+        <canvas id="mirror-canvas"></canvas>
+        <div id="mirror-debug"></div>
+    </div>
+
+    <div id="scene-select-modal" class="hidden">
+        <div class="modal-content">
+            <h3>Debug Jump</h3>
+            <select id="scene-dropdown"></select>
+            <button onclick="Game.closeModal()">Cancel</button>
+        </div>
+    </div>
+</div>
+
+<script src="js/engine.js"></script>
+<script src="js/ouija.js"></script>
+<script src="js/rubbish.js"></script>
+<script src="js/mirror_puzzle.js"></script> 
+<script>
+    window.onload = () => Game.init();
+</script>
+
+</body>
+</html>

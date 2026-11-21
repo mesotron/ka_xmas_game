@@ -1,0 +1,122 @@
+/* --- Existing Styles --- */
+body, html {
+    margin: 0; padding: 0; width: 100%; height: 100%;
+    overflow: hidden; background-color: #000;
+    display: flex; justify-content: center; align-items: center;
+}
+
+#game-container {
+    position: relative;
+    width: 100vw; height: 100vh;
+    display: flex; justify-content: center; align-items: center;
+}
+
+#bg-image {
+    max-width: 100%; max-height: 100%;
+    object-fit: contain; display: block;
+    user-select: none;
+    -webkit-user-drag: none;
+    /* Ensure background is behind canvas */
+    z-index: 0; 
+}
+
+.nav-btn {
+    position: absolute; bottom: 20px;
+    width: 80px; cursor: pointer; z-index: 100;
+    user-select: none;
+}
+
+#back-btn { left: 20px; }
+#next-btn { right: 20px; }
+#refresh-btn { left: 50%; transform: translateX(-50%); display: none; }
+
+#minigame-layer {
+    position: absolute; top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10; 
+}
+
+/* New Overlay Image Style for Instructions/Commentary */
+.overlay-img {
+    position: absolute;
+    top: 5%;
+    left: 5%;
+    width: 20%;
+    height: auto; /* Maintain aspect ratio */
+    display: none;
+    pointer-events: none; /* Let clicks pass through to BG */
+    user-select: none;
+    -webkit-user-drag: none;
+    z-index: 15;
+}
+
+#ouija-pointer {
+    position: absolute;
+    cursor: pointer;
+    pointer-events: auto;
+    user-select: none;
+    -webkit-user-drag: none;
+    touch-action: none;
+    display: none;
+    z-index: 20; /* Ensure pointer is above instructions */
+}
+
+/* --- New Mirror Puzzle Styles --- */
+
+#mirror-canvas {
+    position: absolute;
+    pointer-events: auto; 
+    display: none;
+}
+
+#mirror-debug {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    color: lime;
+    font-family: monospace;
+    font-size: 14px;
+    text-shadow: 1px 1px 2px black;
+    pointer-events: none;
+    display: none;
+    white-space: pre-wrap;
+    z-index: 20;
+}
+
+/* Scene Select Modal */
+.hidden { display: none !important; }
+
+#scene-select-modal {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex; justify-content: center; align-items: center;
+    z-index: 9999;
+}
+
+.modal-content {
+    background: #333;
+    padding: 20px;
+    border: 2px solid #fff;
+    border-radius: 8px;
+    text-align: center;
+    color: white;
+    font-family: sans-serif;
+}
+
+#scene-dropdown {
+    font-size: 16px;
+    padding: 5px;
+    margin: 10px 0;
+    width: 200px;
+}
+
+button {
+    cursor: pointer;
+    padding: 5px 10px;
+    font-size: 14px;
+}
