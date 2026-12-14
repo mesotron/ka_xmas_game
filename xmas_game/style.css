@@ -187,3 +187,47 @@ button {
     -webkit-overflow-scrolling: touch;
 }
 #rv-img { width: 100%; display: block; }
+
+/* --- Hand-drawn modal (Read up on cuneiform) --- */
+#numbers-modal {
+    position: absolute; inset: 0; z-index: 600;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex; align-items: center; justify-content: center;
+}
+.sketch-box {
+    position: relative;
+    width: min(880px, 92vw);
+    max-height: 90vh;
+    display: flex; flex-direction: column;
+    transform: rotate(-0.6deg);
+}
+.sketch-border {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    overflow: visible; pointer-events: none;
+}
+.sketch-content {
+    position: relative;
+    overflow-y: auto;
+    padding: clamp(28px, 5vw, 52px) clamp(22px, 4vw, 44px) clamp(18px, 3vw, 30px);
+    -webkit-overflow-scrolling: touch;
+}
+.sketch-content img { width: 100%; display: block; }
+.sketch-credit {
+    margin: 10px 0 0; text-align: right;
+    font: clamp(13px, 2vw, 18px) var(--lettering); color: #555;
+}
+.sketch-close {
+    position: absolute; top: -18px; right: -18px; z-index: 2;
+    width: 64px; height: 64px; padding: 0;
+    background: none; border: 0; cursor: pointer;
+    font: 700 34px/1 var(--lettering); color: #000;
+    transform: rotate(4deg);
+}
+.sketch-close svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.sketch-close span { position: relative; display: block; padding-top: 6px; }
+.sketch-close:hover span, .sketch-close:focus-visible span { color: #b3261e; }
+.sketch-close:focus-visible { outline: none; }
+.sketch-close:focus-visible svg path:first-child { fill: #ffe680; }
+@media (max-width: 600px) {
+    .sketch-close { top: -12px; right: -8px; width: 52px; height: 52px; font-size: 28px; }
+}

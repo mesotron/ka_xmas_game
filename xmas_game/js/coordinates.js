@@ -34,7 +34,7 @@ const CoordinatesGame = {
             inp.addEventListener('keyup', (e) => e.stopPropagation());
             inp.addEventListener('blur', () => this.check(true));
         });
-        this.readBtn.onclick = () => ResearchGame.open();
+        this.readBtn.onclick = () => SketchModal.open();
         window.addEventListener('resize', () => this.position());
     },
 

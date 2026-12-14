@@ -104,7 +104,7 @@ const Game = {
     onInputStart(e) {
         // Leave the reading pane and the answer boxes to the browser
         // (scrolling, typing, buttons).
-        if (e.target.closest && e.target.closest('#research-viewer, input, button, select')) return;
+        if (e.target.closest && e.target.closest('#research-viewer, #numbers-modal, input, button, select')) return;
 
         if (e.target.tagName === 'IMG' || e.target.tagName === 'CANVAS') e.preventDefault();
 

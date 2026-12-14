@@ -31,6 +31,17 @@
         <button id="read-up-btn" type="button">Read up on cuneiform</button>
     </div>
 
+    <div id="numbers-modal" class="hidden" role="dialog" aria-modal="true" aria-label="Proto-cuneiform numbers">
+        <div class="sketch-box">
+            <svg class="sketch-border" aria-hidden="true"></svg>
+            <button type="button" id="numbers-close" class="sketch-close" aria-label="Close"><svg aria-hidden="true"></svg><span>X</span></button>
+            <div class="sketch-content">
+                <img src="images/wiki_numbers.png" alt="Wikipedia, Proto-cuneiform: Numbers. The signs for 1, 10, 60, 600, 3600, 36000 and 216000." draggable="false">
+                <p class="sketch-credit">From Wikipedia, &ldquo;Proto-cuneiform&rdquo;</p>
+            </div>
+        </div>
+    </div>
+
     <div id="research-viewer" class="hidden">
         <div class="rv-bar">
             <button type="button" data-page="protocuneiform">Proto-cuneiform</button>
@@ -54,6 +65,7 @@
 <script src="js/rubbish.js"></script>
 <script src="js/mirror_puzzle.js"></script> 
 <script src="js/research.js"></script>
+<script src="js/sketch_modal.js"></script>
 <script src="js/coordinates.js"></script>
 <script>
     window.onload = () => Game.init();
