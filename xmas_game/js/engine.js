@@ -22,7 +22,17 @@ const Game = {
         { type: 'static', image: 'images/11.png' },
         { type: 'static', image: 'images/12.png' },
         { type: 'minigame', image: 'images/mirror_puzzle.png', gameId: 'mirror' },
-		{ type: 'static', image: 'images/13.png' }
+        { type: 'minigame', image: 'images/14.png', gameId: 'research' },
+        { type: 'minigame', image: 'images/coordinates_puzzle.png', gameId: 'coordinates' },
+        { type: 'static', image: 'images/15.png' },
+        { type: 'static', image: 'images/16.png' },
+        { type: 'static', image: 'images/17.png' },
+        { type: 'static', image: 'images/18.png' },
+        { type: 'static', image: 'images/19.png' },
+        { type: 'static', image: 'images/20.png' },
+        { type: 'static', image: 'images/21.png' },
+        // Placeholder ending until the anchor puzzle and final scenes exist
+        { type: 'static', image: 'images/13.png' }
     ],
 
     lastKeyTime: 0,
@@ -92,6 +102,10 @@ const Game = {
     },
 
     onInputStart(e) {
+        // Leave the reading pane and the answer boxes to the browser
+        // (scrolling, typing, buttons).
+        if (e.target.closest && e.target.closest('#research-viewer, input, button, select')) return;
+
         if (e.target.tagName === 'IMG' || e.target.tagName === 'CANVAS') e.preventDefault();
 
         const scene = this.scenes[this.currentIndex];
@@ -105,10 +119,11 @@ const Game = {
         OuijaGame.onInputStart(e);
         RubbishGame.onClick(e);
         MirrorPuzzleGame.onClick(e);
+        ResearchGame.onClick(e);
     },
 
     onInputEnd(e) { OuijaGame.onInputEnd(); },
-    onInputMove(e) { RubbishGame.onMouseMove(e); },
+    onInputMove(e) { RubbishGame.onMouseMove(e); ResearchGame.onMouseMove(e); },
     onDoubleClick(e) { MirrorPuzzleGame.onDoubleClick(e); },
 
     render() {
@@ -119,6 +134,8 @@ const Game = {
         OuijaGame.handleSceneChange(scene);
         RubbishGame.handleSceneChange(scene);
         MirrorPuzzleGame.handleSceneChange(scene);
+        ResearchGame.handleSceneChange(scene);
+        CoordinatesGame.handleSceneChange(scene);
 
         // 2. SET BACKGROUND
         // Only update BG if Rubbish isn't overriding it with a win-state image
@@ -138,6 +155,10 @@ const Game = {
         } else if (scene.gameId === 'rubbish' && RubbishGame.won) {
             showNext = true;
         } else if (scene.gameId === 'ouija' && OuijaGame.isSolved) {
+            showNext = true;
+        } else if (scene.gameId === 'research') {
+            showNext = true;
+        } else if (scene.gameId === 'coordinates' && CoordinatesGame.isSolved) {
             showNext = true;
         }
 

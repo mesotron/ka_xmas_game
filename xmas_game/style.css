@@ -120,3 +120,58 @@ button {
     padding: 5px 10px;
     font-size: 14px;
 }
+
+/* --- Research (laptop) and coordinates puzzle --- */
+:root { --lettering: 'Ink Free', 'Segoe Print', 'Comic Sans MS', 'Chalkboard SE', cursive; }
+
+#research-hint {
+    position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%);
+    font: 22px var(--lettering); color: #fff;
+    background: rgba(0, 0, 0, 0.6); padding: 6px 16px; border-radius: 8px;
+    pointer-events: none; display: none; z-index: 15;
+}
+
+.coord-input {
+    position: absolute; display: none;
+    box-sizing: border-box; pointer-events: auto;
+    background: transparent; border: 0; outline: none;
+    font-family: var(--lettering); color: #000; text-align: center;
+    padding: 0 4%; z-index: 20;
+}
+.coord-input::placeholder { color: #bbb; }
+.coord-input:focus { background: rgba(255, 230, 120, 0.25); }
+.coord-input.right { color: #137a2c; background: rgba(60, 200, 90, 0.15); }
+.coord-input.wrong { color: #b3261e; animation: shake 0.4s; }
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-8px); }
+    40%, 80% { transform: translateX(8px); }
+}
+
+#read-up-btn {
+    position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%);
+    display: none; pointer-events: auto; z-index: 20;
+    font: 20px var(--lettering); padding: 8px 18px;
+    background: #fff; color: #000; border: 3px solid #000; border-radius: 10px;
+}
+
+#research-viewer {
+    position: absolute; inset: 0; z-index: 500;
+    background: rgba(0, 0, 0, 0.85);
+    display: flex; flex-direction: column; align-items: center;
+}
+.rv-bar {
+    display: flex; gap: 10px; padding: 12px; flex-wrap: wrap; justify-content: center;
+}
+.rv-bar button {
+    font: 20px var(--lettering); padding: 6px 16px;
+    background: #fff; color: #000; border: 3px solid #000; border-radius: 10px;
+}
+.rv-bar button.active { background: #ffe680; }
+#rv-close { background: #000; color: #fff; border-color: #fff; }
+#rv-scroll {
+    flex: 1; overflow-y: auto; width: min(900px, 96vw);
+    background: #fff; border-radius: 8px 8px 0 0;
+    -webkit-overflow-scrolling: touch;
+}
+#rv-img { width: 100%; display: block; }
