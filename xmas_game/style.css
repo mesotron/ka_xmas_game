@@ -167,29 +167,10 @@ button {
     background: #fff; color: #000; border: 3px solid #000; border-radius: 10px;
 }
 
-#research-viewer {
-    position: absolute; inset: 0; z-index: 500;
-    background: rgba(0, 0, 0, 0.85);
-    display: flex; flex-direction: column; align-items: center;
-}
-.rv-bar {
-    display: flex; gap: 10px; padding: 12px; flex-wrap: wrap; justify-content: center;
-}
-.rv-bar button {
-    font: 20px var(--lettering); padding: 6px 16px;
-    background: #fff; color: #000; border: 3px solid #000; border-radius: 10px;
-}
-.rv-bar button.active { background: #ffe680; }
-#rv-close { background: #000; color: #fff; border-color: #fff; }
-#rv-scroll {
-    flex: 1; overflow-y: auto; width: min(900px, 96vw);
-    background: #fff; border-radius: 8px 8px 0 0;
-    -webkit-overflow-scrolling: touch;
-}
-#rv-img { width: 100%; display: block; }
 
-/* --- Hand-drawn modal (Read up on cuneiform) --- */
-#numbers-modal {
+
+/* --- Hand-drawn modals (Read up on cuneiform, laptop viewer) --- */
+.sketch-modal {
     position: absolute; inset: 0; z-index: 600;
     background: rgba(0, 0, 0, 0.6);
     display: flex; align-items: center; justify-content: center;
@@ -223,11 +204,31 @@ button {
     font: 700 34px/1 var(--lettering); color: #000;
     transform: rotate(4deg);
 }
-.sketch-close svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.sketch-close svg, .sketch-tab svg {
+    position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none;
+}
 .sketch-close span { position: relative; display: block; padding-top: 6px; }
 .sketch-close:hover span, .sketch-close:focus-visible span { color: #b3261e; }
 .sketch-close:focus-visible { outline: none; }
 .sketch-close:focus-visible svg path:first-child { fill: #ffe680; }
+.sketch-tall { height: 90vh; width: min(960px, 94vw); }
+.sketch-tall .sketch-content { flex: 1; min-height: 0; padding-top: 12px; margin: 0 14px 18px; }
+#rv-img { width: 100%; display: block; }
+.rv-tabs {
+    position: relative; display: flex; gap: 14px; flex-wrap: wrap;
+    padding: clamp(22px, 4vw, 34px) clamp(22px, 4vw, 44px) 0;
+}
+.sketch-tab {
+    position: relative; background: none; border: 0; cursor: pointer;
+    padding: 6px 18px 4px; min-height: 44px;
+    font: 20px var(--lettering); color: #000;
+}
+.sketch-tab span { position: relative; }
+.sketch-tab:nth-child(2) { transform: rotate(1.2deg); }
+.sketch-tab:first-child { transform: rotate(-1deg); }
+.sketch-tab:focus-visible { outline: none; }
+.sketch-tab:focus-visible span { text-decoration: underline; }
 @media (max-width: 600px) {
+    .sketch-tab { font-size: 17px; padding: 4px 12px 2px; }
     .sketch-close { top: -12px; right: -8px; width: 52px; height: 52px; font-size: 28px; }
 }

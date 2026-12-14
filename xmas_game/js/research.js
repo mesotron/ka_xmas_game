@@ -25,9 +25,8 @@ const ResearchGame = {
         this.viewer.querySelectorAll('[data-page]').forEach(btn => {
             btn.onclick = () => this.showPage(btn.dataset.page);
         });
-        document.getElementById('rv-close').onclick = () => this.close();
-        window.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && this.isOpen()) this.close();
+        this.modal = Sketch.modal(this.viewer, {
+            onClose: () => { this.scrollPos[this.current] = this.scroller.scrollTop; }
         });
     },
 
@@ -70,14 +69,12 @@ const ResearchGame = {
 
     open(page) {
         this.init();
-        this.viewer.classList.remove('hidden');
+        this.modal.open();
         this.showPage(page || this.current);
     },
 
     close() {
-        if (!this.viewer) return;
-        this.scrollPos[this.current] = this.scroller.scrollTop;
-        this.viewer.classList.add('hidden');
+        if (this.modal) this.modal.close();
     },
 
     showPage(page) {
@@ -88,6 +85,7 @@ const ResearchGame = {
         this.viewer.querySelectorAll('[data-page]').forEach(btn => {
             btn.classList.toggle('active', btn.dataset.page === page);
         });
+        this.modal.redraw();
         const restore = () => { this.scroller.scrollTop = this.scrollPos[page] || 0; };
         if (this.img.getAttribute('src') !== this.pages[page]) {
             this.img.onload = restore;

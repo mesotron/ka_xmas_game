@@ -31,10 +31,10 @@
         <button id="read-up-btn" type="button">Read up on cuneiform</button>
     </div>
 
-    <div id="numbers-modal" class="hidden" role="dialog" aria-modal="true" aria-label="Proto-cuneiform numbers">
+    <div id="numbers-modal" class="sketch-modal hidden" role="dialog" aria-modal="true" aria-label="Proto-cuneiform numbers">
         <div class="sketch-box">
             <svg class="sketch-border" aria-hidden="true"></svg>
-            <button type="button" id="numbers-close" class="sketch-close" aria-label="Close"><svg aria-hidden="true"></svg><span>X</span></button>
+            <button type="button" id="numbers-close" class="sketch-close" aria-label="Close"><span>X</span></button>
             <div class="sketch-content">
                 <img src="images/wiki_numbers.png" alt="Wikipedia, Proto-cuneiform: Numbers. The signs for 1, 10, 60, 600, 3600, 36000 and 216000." draggable="false">
                 <p class="sketch-credit">From Wikipedia, &ldquo;Proto-cuneiform&rdquo;</p>
@@ -42,13 +42,16 @@
         </div>
     </div>
 
-    <div id="research-viewer" class="hidden">
-        <div class="rv-bar">
-            <button type="button" data-page="protocuneiform">Proto-cuneiform</button>
-            <button type="button" data-page="sexagesimal">Sexagesimal</button>
-            <button type="button" id="rv-close">Close</button>
+    <div id="research-viewer" class="sketch-modal hidden" role="dialog" aria-modal="true" aria-label="Wikipedia articles">
+        <div class="sketch-box sketch-tall">
+            <svg class="sketch-border" aria-hidden="true"></svg>
+            <button type="button" id="rv-close" class="sketch-close" aria-label="Close"><span>X</span></button>
+            <div class="rv-tabs">
+                <button type="button" class="sketch-tab" data-page="protocuneiform"><span>Proto-cuneiform</span></button>
+                <button type="button" class="sketch-tab" data-page="sexagesimal"><span>Sexagesimal</span></button>
+            </div>
+            <div id="rv-scroll" class="sketch-content"><img id="rv-img" alt="Wikipedia article" draggable="false"></div>
         </div>
-        <div id="rv-scroll"><img id="rv-img" alt="Wikipedia article" draggable="false"></div>
     </div>
 
     <div id="scene-select-modal" class="hidden">
