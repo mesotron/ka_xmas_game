@@ -212,7 +212,7 @@ def scene_so_beautiful():
     """22: the star."""
     c = blank()
     fit_art(c, load_raw("star_so_beautiful.png"), (120, 200, 1500, 1580))
-    letter(c, "...IT'S SO|BEAUTIFUL", (1500, 380, 2320, 1000), size=130)
+    letter(c, "IT'S SO|BEAUTIFUL", (1500, 380, 2320, 1000), size=130)
     save(c, "17.png")
 
 
@@ -246,7 +246,7 @@ def scene_hoop_house():
 def scene_inspector():
     """26: the inspector."""
     c = load_raw("inspector_wait_a_minute.png")
-    letter(c, "NOT SO|FAST!", (190, 200, 900, 640), size=190, bold=True)
+    letter(c, "NOT SO|FAST", (190, 200, 900, 640), size=190, bold=True)
     letter(c, "NEW JERSEY HAS NEW REGULATIONS THIS YEAR FOR HOOP HOUSE ANCHORS",
            (1560, 960, 2320, 1560), size=105)
     save(c, "21.png")
