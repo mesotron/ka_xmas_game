@@ -5,9 +5,9 @@ Build the lettered scene images for scenes 18-26 from Ellen's raw drawings.
 Run from anywhere:
     python xmas_game/tools/letter_scenes.py
 
-Lettering uses Kalam (Google Fonts, SIL Open Font License), which closely
-matches the lettering on the existing scenes. The font is downloaded into
-xmas_game/tools/fonts/ on first run.
+Lettering uses Kalam (SIL Open Font License, see xmas_game/fonts/OFL.txt),
+which closely matches the lettering on the existing scenes. The game's
+in-page text (puzzle boxes, buttons) uses the same bundled font.
 
 Each scene is described in SCENES below: which raw drawing to use, where to
 fit it on the 2360x1640 canvas, and which text boxes to letter. Text is
@@ -15,9 +15,7 @@ auto-wrapped and shrunk until it fits its box. Edit a box and re-run to adjust.
 """
 
 import os
-import re
 import sys
-import urllib.request
 
 from PIL import Image, ImageDraw, ImageFont
 
@@ -26,7 +24,7 @@ GAME = os.path.dirname(HERE)
 REPO = os.path.dirname(GAME)
 RAW = os.path.join(REPO, "ellen_images")
 OUT = os.path.join(GAME, "images")
-FONTS = os.path.join(HERE, "fonts")
+FONTS = os.path.join(GAME, "fonts")
 
 W, H = 2360, 1640
 INK = (0, 0, 0, 255)
@@ -35,19 +33,11 @@ INK = (0, 0, 0, 255)
 # ---------------------------------------------------------------- fonts
 
 def get_font_paths():
-    os.makedirs(FONTS, exist_ok=True)
-    paths = {w: os.path.join(FONTS, f"Kalam-{w}.ttf") for w in ("400", "700")}
-    if all(os.path.exists(p) for p in paths.values()):
-        return paths
-    css_url = "https://fonts.googleapis.com/css2?family=Kalam:wght@400;700"
-    # No browser User-Agent, so Google serves plain TTF files.
-    css = urllib.request.urlopen(css_url).read().decode()
-    for weight, url in re.findall(r"font-weight:\s*(\d+);.*?src:\s*url\((\S+?\.ttf)\)", css, re.S):
-        if weight in paths:
-            urllib.request.urlretrieve(url, paths[weight])
-    missing = [w for w, p in paths.items() if not os.path.exists(p)]
+    paths = {"400": os.path.join(FONTS, "Kalam-Regular.ttf"),
+             "700": os.path.join(FONTS, "Kalam-Bold.ttf")}
+    missing = [p for p in paths.values() if not os.path.exists(p)]
     if missing:
-        sys.exit(f"Could not download Kalam weights {missing}")
+        sys.exit(f"Missing font files: {missing}")
     return paths
 
 

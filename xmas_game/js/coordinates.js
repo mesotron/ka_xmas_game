@@ -66,6 +66,10 @@ const CoordinatesGame = {
         };
         place(this.latInput, this.boxes.lat);
         place(this.lonInput, this.boxes.lon);
+        // Button sits in the empty space below-left of the message box.
+        this.readBtn.style.left = (r.left + r.width * 0.2) + 'px';
+        this.readBtn.style.top = (r.top + r.height * 0.8) + 'px';
+        this.readBtn.style.fontSize = Math.max(14, r.height * 0.028) + 'px';
     },
 
     // Returns signed decimal degrees, or null if it can't be read.

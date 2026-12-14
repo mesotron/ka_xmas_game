@@ -122,7 +122,19 @@ button {
 }
 
 /* --- Research (laptop) and coordinates puzzle --- */
-:root { --lettering: 'Ink Free', 'Segoe Print', 'Comic Sans MS', 'Chalkboard SE', cursive; }
+@font-face {
+    font-family: 'Kalam';
+    src: url('fonts/Kalam-Regular.ttf') format('truetype');
+    font-weight: 400;
+    font-display: block;
+}
+@font-face {
+    font-family: 'Kalam';
+    src: url('fonts/Kalam-Bold.ttf') format('truetype');
+    font-weight: 700;
+    font-display: block;
+}
+:root { --lettering: 'Kalam', 'Ink Free', 'Comic Sans MS', cursive; }
 
 #research-hint {
     position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%);
@@ -149,7 +161,7 @@ button {
 }
 
 #read-up-btn {
-    position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%);
+    position: absolute; transform: translate(-50%, -50%);
     display: none; pointer-events: auto; z-index: 20;
     font: 20px var(--lettering); padding: 8px 18px;
     background: #fff; color: #000; border: 3px solid #000; border-radius: 10px;
