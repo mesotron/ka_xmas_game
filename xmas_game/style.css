@@ -280,8 +280,16 @@ button {
 #anchor-game .btn:disabled { opacity: .4; cursor: default; }
 #anchor-game .btn.big { font: 700 22px var(--lettering); padding: 10px 22px 6px; }
 #anchor-game .btn:focus-visible { outline: 3px solid #2b6cb0; outline-offset: 3px; border-radius: 10px; }
-#anc-face { display: block; width: min(100%, 300px); margin: 16px auto 0; border: 3px solid #111; border-radius: 12px; }
-#anc-face[hidden] { display: none; }
+#anc-insp { display: grid; grid-template-columns: minmax(0, 170px) minmax(0, 1fr); gap: 14px; align-items: start; margin-top: 16px; }
+#anc-insp[hidden] { display: none; }
+@media (max-width: 520px) { #anc-insp { grid-template-columns: minmax(0, 120px) minmax(0, 1fr); } }
+#anc-face { display: block; width: 100%; border: 3px solid #111; border-radius: 12px; }
+#anchor-game .bubble { font-size: 18px; }
+#anchor-game .bubble ul { margin: 6px 0 0; padding-left: 20px; }
+#anchor-game .bubble li { margin-bottom: 6px; }
+#anchor-game .bubble .say { font: 700 22px/1.15 var(--lettering); margin: 0; }
+#anchor-game .bubble .count { margin: 4px 0 0; color: var(--soft); font-size: 16px; }
+#anchor-game .cites { max-height: 340px; overflow-y: auto; padding-right: 6px; }
 #anc-face.shake { animation: anc-shake .45s ease-in-out; }
 @keyframes anc-shake { 0%, 100% { transform: translateX(0) rotate(0); } 20% { transform: translateX(-9px) rotate(-3deg); } 40% { transform: translateX(8px) rotate(2deg); } 60% { transform: translateX(-6px) rotate(-2deg); } 80% { transform: translateX(4px) rotate(1deg); } }
 #anchor-game .fees { font-size: 15px; color: var(--soft); margin: 6px 0 0; text-align: center; }

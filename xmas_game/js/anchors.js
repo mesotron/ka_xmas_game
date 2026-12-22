@@ -2,7 +2,8 @@
 // The player places ground anchors along the two sidewalls of the hoop house
 // plan to satisfy the mock regulation on the clipboard. Anchors that break a
 // clause get a red X and their clauses are highlighted. A failed inspection
-// shows the yelling inspector; a passed one moves on to the next scene.
+// shows the yelling inspector and his citations; a passed one moves on to
+// the next scene.
 // The markup lives in index.html (#anchor-game), the styles in style.css.
 const AnchorsGame = {
     isActive: false,
@@ -27,7 +28,7 @@ const CLEAR = 24;                     // (f): two feet from a utility line
 const WALLY = { N: 0, S: WID };
 const PLATE = 12;                     // drawn size of an anchor, inches
 const ROOT = document.getElementById('anchor-game');
-const FACE = document.getElementById('anc-face');
+const INSP = document.getElementById('anc-insp'), FACE = document.getElementById('anc-face');
 
 // Each sidewall split into runs: [from, to, kind]. 'c' runs follow (c); the
 // 'd' run is the loamy soil, with anchors exactly every 4 ft from the stakes.
@@ -309,7 +310,7 @@ svg.addEventListener('pointerdown', e => {
     drag = { off: 0 };
   }
   ghost = null;
-  FACE.hidden = true;
+  INSP.hidden = true;
   svg.setPointerCapture(e.pointerId);
   render();
 });
@@ -333,11 +334,11 @@ const endDrag = () => { drag = null; };
 svg.addEventListener('pointerup', endDrag);
 svg.addEventListener('pointercancel', endDrag);
 
-function nudge(dx) { if (!sel) return; FACE.hidden = true; sel.x = Math.max(0, Math.min(LEN * S, sel.x + dx)); render(); }
+function nudge(dx) { if (!sel) return; INSP.hidden = true; sel.x = Math.max(0, Math.min(LEN * S, sel.x + dx)); render(); }
 document.querySelectorAll('#anc-pad [data-dx]').forEach(b => b.addEventListener('click', () => nudge(+b.dataset.dx)));
-function removeSel() { if (!sel) return; FACE.hidden = true; anchors = anchors.filter(a => a !== sel); sel = null; hover = null; render(); }
+function removeSel() { if (!sel) return; INSP.hidden = true; anchors = anchors.filter(a => a !== sel); sel = null; hover = null; render(); }
 document.getElementById('anc-del').addEventListener('click', removeSel);
-document.getElementById('anc-reset').addEventListener('click', () => { FACE.hidden = true; anchors = []; sel = null; hover = null; render(); });
+document.getElementById('anc-reset').addEventListener('click', () => { INSP.hidden = true; anchors = []; sel = null; hover = null; render(); });
 addEventListener('keydown', e => {
   if (!AnchorsGame.isActive || !sel) return;
   const k = e.shiftKey ? 192 : 16;
@@ -350,18 +351,19 @@ addEventListener('keydown', e => {
 // ---------------------------------------------------------------- inspection
 function inspect() {
   const { per, missing } = evaluate();
-  const failed = per.size > 0 || missing.length > 0;
+  const cites = [...new Set([...[...per.values()].flat().map(p => `§(${p.clause}): ${p.msg}`), ...missing.map(p => `§(${p.clause}): ${p.msg}`)])];
   inspections++;
   if (inspections > 1) fees += 75;
-  document.getElementById('anc-fees').textContent = inspections > 1 ? `Re-inspection fees owed: $${fees}.00` : '';
-  if (!failed) {
+  document.getElementById('anc-fees').textContent = inspections > 1 ? `Inspections: ${inspections}. Re-inspection fees owed: $${fees}.00` : '';
+  if (!cites.length) {
     AnchorsGame.isSolved = true;
-    FACE.hidden = true;
+    INSP.hidden = true;
     Game.nextScene();
     return;
   }
-  // Just the yelling inspector: the red Xs already say what's wrong.
-  FACE.hidden = false;
+  const lines = ['NOT SO FAST.', 'Oh dear.', 'I\'m afraid not.', 'Hmm. No.', 'Back to the tape measure.'];
+  document.getElementById('anc-verdict').innerHTML = `<p class="say">${lines[(inspections - 1) % lines.length]}</p><p class="count">${cites.length} citation${cites.length > 1 ? 's' : ''}:</p><ul class="cites">${cites.map(c => `<li>${esc(c)}</li>`).join('')}</ul>`;
+  INSP.hidden = false;
   FACE.classList.remove('shake'); void FACE.offsetWidth; FACE.classList.add('shake');
 }
 document.getElementById('anc-inspect').addEventListener('click', inspect);
