@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Build the lettered scene images for scenes 18-26 from Ellen's raw drawings.
+Build the lettered scene images for scenes 18-28 from Ellen's raw drawings.
 
 Run from anywhere:
     python xmas_game/tools/letter_scenes.py
@@ -190,9 +190,11 @@ def scene_coordinates():
 
 
 def scene_to_the_star():
-    """20: no drawing yet for this panel; uses the property map as a stand-in."""
+    """20: running off with the shovel."""
     c = blank()
-    fit_art(c, load_raw("i_believe_its_on_our_property.png"), (1000, 420, 2280, 1560))
+    art = load_raw("to_the_star.png")
+    art = art.point(lambda v: 255 if v > 225 else v)   # the scan's paper is slightly grey
+    fit_art(c, art, (1000, 160, 2280, 1580))
     letter(c, "TO THE|STAR!!", (60, 120, 1000, 1000), size=230, bold=True, rotate=8)
     save(c, "15.png")
 
@@ -250,6 +252,29 @@ def scene_inspector():
     letter(c, "NEW JERSEY HAS NEW REGULATIONS THIS YEAR FOR HOOP HOUSE ANCHORS",
            (1560, 960, 2320, 1560), size=105)
     save(c, "21.png")
+
+
+def scene_congrats():
+    """28: the inspector, after the anchor puzzle is passed."""
+    c = load_raw("congrats_i_knew_you_could_do_it.png")
+    letter(c, "I KNEW|YOU COULD|DO IT", (1360, 420, 2220, 1120), size=170, bold=True)
+    save(c, "22.png")
+
+
+def inspector_face():
+    """The yelling inspector's face, without the speech bubble, shown when an
+    anchor inspection fails (see js/anchors.js)."""
+    c = load_raw("inspector_wait_a_minute.png")
+    d = ImageDraw.Draw(c)
+    paper = c.getpixel((2300, 20))                                   # the drawing's paper colour
+    d.rectangle((1000, 300, 1080, 440), fill=paper)                  # tip of the speech bubble
+    d.rectangle((1080, 355, 1092, 392), fill=paper)
+    d.rectangle((1790, 470, 1960, 700), fill=paper)                  # edge of the hand
+    face = c.crop((1040, 0, 1900, 560))
+    face.thumbnail((520, 520), Image.LANCZOS)
+    path = os.path.join(OUT, "inspector_yelling.png")
+    face.convert("RGB").save(path, optimize=True)
+    print("wrote", os.path.relpath(path, REPO))
 
 
 # Measured positions in the raw drawings (pixels on the 2360x1640 canvas).
@@ -318,6 +343,8 @@ if __name__ == "__main__":
     scene_two_weeks()
     scene_hoop_house()
     scene_inspector()
+    scene_congrats()
+    inspector_face()
     print("laptop screen (percent of scene):", pct(screen))
     print("lat input (percent):", pct(LAT_BOX))
     print("lon input (percent):", pct(LON_BOX))

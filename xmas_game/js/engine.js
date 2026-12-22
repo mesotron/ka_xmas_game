@@ -31,7 +31,9 @@ const Game = {
         { type: 'static', image: 'images/19.png' },
         { type: 'static', image: 'images/20.png' },
         { type: 'static', image: 'images/21.png' },
-        // Placeholder ending until the anchor puzzle and final scenes exist
+        { type: 'minigame', image: 'images/21.png', gameId: 'anchors' },
+        { type: 'static', image: 'images/22.png' },
+        // Placeholder ending until the final scenes exist
         { type: 'static', image: 'images/13.png' }
     ],
 
@@ -104,7 +106,7 @@ const Game = {
     onInputStart(e) {
         // Leave the reading pane and the answer boxes to the browser
         // (scrolling, typing, buttons).
-        if (e.target.closest && e.target.closest('#research-viewer, #numbers-modal, input, button, select')) return;
+        if (e.target.closest && e.target.closest('#research-viewer, #numbers-modal, #anchor-game, input, button, select')) return;
 
         if (e.target.tagName === 'IMG' || e.target.tagName === 'CANVAS') e.preventDefault();
 
@@ -136,6 +138,7 @@ const Game = {
         MirrorPuzzleGame.handleSceneChange(scene);
         ResearchGame.handleSceneChange(scene);
         CoordinatesGame.handleSceneChange(scene);
+        AnchorsGame.handleSceneChange(scene);
 
         // 2. SET BACKGROUND
         // Only update BG if Rubbish isn't overriding it with a win-state image
@@ -159,6 +162,8 @@ const Game = {
         } else if (scene.gameId === 'research') {
             showNext = true;
         } else if (scene.gameId === 'coordinates' && CoordinatesGame.isSolved) {
+            showNext = true;
+        } else if (scene.gameId === 'anchors' && AnchorsGame.isSolved) {
             showNext = true;
         }
 
