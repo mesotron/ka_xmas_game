@@ -1,14 +1,14 @@
 // Scene 19: type in the coordinates decoded from the proto-cuneiform message.
 // Answer: 40° 30' 39" N, 75° 47' 21" W (see protocuneiform.txt).
-// Accepts degrees-minutes-seconds ("40 30 39", "40°30'39\"N"),
-// degrees-minutes, or decimal degrees ("40.5108", "-75.789").
+// Each box is a degrees-minutes-seconds template, __° __' __", whose blanks
+// fill in as digits are typed (see mask()).
 const CoordinatesGame = {
     isActive: false,
     isSolved: false,
 
     target: { lat: 40 + 30 / 60 + 39 / 3600, lon: 75 + 47 / 60 + 21 / 3600 },
-    // About 20 metres; also lets two-decimal answers like 40.51 / 75.79 through.
-    tolerance: 0.006,
+    // Half a second of arc: the seconds must be exactly right.
+    tolerance: 0.5 / 3600,
 
     // The two answer boxes on images/coordinates_puzzle.png, in percent
     // (printed by tools/letter_scenes.py).
@@ -23,9 +23,15 @@ const CoordinatesGame = {
         this.lonInput = document.getElementById('lon-input');
         this.readBtn = document.getElementById('read-up-btn');
         [this.latInput, this.lonInput].forEach(inp => {
+            inp.dataset.digits = '';
             inp.addEventListener('input', () => {
                 inp.classList.remove('wrong');
-                this.check(false);
+                this.mask(inp);
+                // On to the longitude once the latitude is full.
+                if (inp === this.latInput && inp.dataset.digits.length === 6 && !this.isSolved) this.lonInput.focus();
+                // Once both are full, say straight away if one is wrong.
+                const full = this.latInput.dataset.digits.length === 6 && this.lonInput.dataset.digits.length === 6;
+                this.check(full);
             });
             inp.addEventListener('keydown', (e) => {
                 e.stopPropagation();
@@ -72,6 +78,28 @@ const CoordinatesGame = {
         this.readBtn.style.fontSize = Math.max(14, r.height * 0.028) + 'px';
     },
 
+    // Keep only the digits typed (at most six: DD MM SS) and show them in the
+    // __° __' __" template, with the caret after the last one. Paste works
+    // too: any digits in the pasted text fill the blanks in order.
+    mask(inp) {
+        const prev = inp.dataset.digits;
+        let d = inp.value.replace(/\D/g, '');
+        // Backspace over a ° ' or " removes no digit: treat it as removing the last one.
+        if (d === prev && inp.value.length < this.format(prev).length) d = prev.slice(0, -1);
+        d = d.slice(0, 6);
+        inp.dataset.digits = d;
+        inp.value = this.format(d);
+        const slots = [0, 1, 4, 5, 8, 9];
+        const at = d.length ? slots[d.length - 1] + 1 : 0;
+        inp.setSelectionRange(at, at);
+    },
+
+    format(d) {
+        if (!d) return '';
+        const c = i => d[i] || '_';
+        return `${c(0)}${c(1)}° ${c(2)}${c(3)}' ${c(4)}${c(5)}"`;
+    },
+
     // Returns signed decimal degrees, or null if it can't be read.
     parse(text) {
         const nums = (text.match(/\d+(?:\.\d+)?/g) || []).map(Number);
@@ -84,6 +112,8 @@ const CoordinatesGame = {
     },
 
     isRight() {
+        // Every blank has to be filled in.
+        if (this.latInput.dataset.digits.length < 6 || this.lonInput.dataset.digits.length < 6) return { lat: false, lon: false };
         const lat = this.parse(this.latInput.value);
         const lon = this.parse(this.lonInput.value);
         if (lat === null || lon === null) return { lat: false, lon: false };
