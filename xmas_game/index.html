@@ -25,8 +25,6 @@
         <canvas id="mirror-canvas"></canvas>
         <div id="mirror-debug"></div>
 
-        <div id="research-hint">Click the laptop screen to read up</div>
-
         <input id="lat-input" class="coord-input" type="text" autocomplete="off" spellcheck="false" aria-label="Latitude" placeholder="__° __' __&quot;">
         <input id="lon-input" class="coord-input" type="text" autocomplete="off" spellcheck="false" aria-label="Longitude" placeholder="__° __' __&quot;">
         <button id="read-up-btn" type="button">Read up on cuneiform</button>
@@ -96,18 +94,6 @@
         </div>
     </div>
 
-    <div id="research-viewer" class="sketch-modal hidden" role="dialog" aria-modal="true" aria-label="Wikipedia articles">
-        <div class="sketch-box sketch-tall">
-            <svg class="sketch-border" aria-hidden="true"></svg>
-            <button type="button" id="rv-close" class="sketch-close" aria-label="Close"><span>X</span></button>
-            <div class="rv-tabs">
-                <button type="button" class="sketch-tab" data-page="protocuneiform"><span>Proto-cuneiform</span></button>
-                <button type="button" class="sketch-tab" data-page="sexagesimal"><span>Sexagesimal</span></button>
-            </div>
-            <div id="rv-scroll" class="sketch-content"><img id="rv-img" alt="Wikipedia article" draggable="false"></div>
-        </div>
-    </div>
-
     <div id="scene-select-modal" class="hidden">
         <div class="modal-content">
             <h3>Debug Jump</h3>
@@ -121,7 +107,6 @@
 <script src="js/ouija.js"></script>
 <script src="js/rubbish.js"></script>
 <script src="js/mirror_puzzle.js"></script> 
-<script src="js/research.js"></script>
 <script src="js/sketch_modal.js"></script>
 <script src="js/coordinates.js"></script>
 <script src="js/anchors.js"></script>

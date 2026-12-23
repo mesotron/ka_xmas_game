@@ -121,7 +121,7 @@ button {
     font-size: 14px;
 }
 
-/* --- Research (laptop) and coordinates puzzle --- */
+/* --- Lettering font and coordinates puzzle --- */
 @font-face {
     font-family: 'Kalam';
     src: url('fonts/Kalam-Regular.ttf') format('truetype');
@@ -135,13 +135,6 @@ button {
     font-display: block;
 }
 :root { --lettering: 'Kalam', 'Ink Free', 'Comic Sans MS', cursive; }
-
-#research-hint {
-    position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%);
-    font: 22px var(--lettering); color: #fff;
-    background: rgba(0, 0, 0, 0.6); padding: 6px 16px; border-radius: 8px;
-    pointer-events: none; display: none; z-index: 15;
-}
 
 .coord-input {
     position: absolute; display: none;
@@ -213,11 +206,6 @@ button {
 .sketch-close:focus-visible svg path:first-child { fill: #ffe680; }
 .sketch-tall { height: 90vh; width: min(960px, 94vw); }
 .sketch-tall .sketch-content { flex: 1; min-height: 0; padding-top: 12px; margin: 0 14px 18px; }
-#rv-img { width: 100%; display: block; }
-.rv-tabs {
-    position: relative; display: flex; gap: 14px; flex-wrap: wrap;
-    padding: clamp(22px, 4vw, 34px) clamp(22px, 4vw, 44px) 0;
-}
 .sketch-tab {
     position: relative; background: none; border: 0; cursor: pointer;
     padding: 6px 18px 4px; min-height: 44px;

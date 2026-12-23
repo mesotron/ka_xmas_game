@@ -155,8 +155,7 @@ def pct(box, canvas_w=W, canvas_h=H):
 # ---------------------------------------------------------------- scenes
 
 def scene_success():
-    """18: laptop. The screen shows the top of the Wikipedia page; clicking it
-    opens the full page in-game (see js/research.js)."""
+    """18: laptop. The screen shows the top of the Wikipedia page."""
     c = blank()
     art = load_raw("laptop_success.png")
     x, y, s = fit_art(c, art, (520, 420, 1880, 1610))

@@ -22,7 +22,7 @@ const Game = {
         { type: 'static', image: 'images/11.png' },
         { type: 'static', image: 'images/12.png' },
         { type: 'minigame', image: 'images/mirror_puzzle.png', gameId: 'mirror' },
-        { type: 'minigame', image: 'images/14.png', gameId: 'research' },
+        { type: 'static', image: 'images/14.png' },
         { type: 'minigame', image: 'images/coordinates_puzzle.png', gameId: 'coordinates' },
         { type: 'static', image: 'images/15.png' },
         { type: 'static', image: 'images/16.png' },
@@ -106,7 +106,7 @@ const Game = {
     onInputStart(e) {
         // Leave the reading pane and the answer boxes to the browser
         // (scrolling, typing, buttons).
-        if (e.target.closest && e.target.closest('#research-viewer, #numbers-modal, #anchor-game, input, button, select')) return;
+        if (e.target.closest && e.target.closest('#numbers-modal, #anchor-game, input, button, select')) return;
 
         if (e.target.tagName === 'IMG' || e.target.tagName === 'CANVAS') e.preventDefault();
 
@@ -121,11 +121,10 @@ const Game = {
         OuijaGame.onInputStart(e);
         RubbishGame.onClick(e);
         MirrorPuzzleGame.onClick(e);
-        ResearchGame.onClick(e);
     },
 
     onInputEnd(e) { OuijaGame.onInputEnd(); },
-    onInputMove(e) { RubbishGame.onMouseMove(e); ResearchGame.onMouseMove(e); },
+    onInputMove(e) { RubbishGame.onMouseMove(e); },
     onDoubleClick(e) { MirrorPuzzleGame.onDoubleClick(e); },
 
     render() {
@@ -136,7 +135,6 @@ const Game = {
         OuijaGame.handleSceneChange(scene);
         RubbishGame.handleSceneChange(scene);
         MirrorPuzzleGame.handleSceneChange(scene);
-        ResearchGame.handleSceneChange(scene);
         CoordinatesGame.handleSceneChange(scene);
         AnchorsGame.handleSceneChange(scene);
 
@@ -158,8 +156,6 @@ const Game = {
         } else if (scene.gameId === 'rubbish' && RubbishGame.won) {
             showNext = true;
         } else if (scene.gameId === 'ouija' && OuijaGame.isSolved) {
-            showNext = true;
-        } else if (scene.gameId === 'research') {
             showNext = true;
         } else if (scene.gameId === 'coordinates' && CoordinatesGame.isSolved) {
             showNext = true;
