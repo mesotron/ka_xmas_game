@@ -336,6 +336,13 @@ def scene_inspector():
     save(c, "21.png")
 
 
+def scene_last_time():
+    """Part 2's opening card (part2.html), before the recap of part 1."""
+    c = blank()
+    letter(c, "LAST TIME...", (300, 500, 2060, 1140), size=230, bold=True, rotate=4)
+    save(c, "last_time.png")
+
+
 def scene_congrats():
     """28: the inspector, after the anchor puzzle is passed."""
     c = load_raw("congrats_i_knew_you_could_do_it.png")
@@ -426,6 +433,7 @@ if __name__ == "__main__":
     scene_hoop_house()
     scene_inspector()
     scene_congrats()
+    scene_last_time()
     inspector_face()
     print("laptop screen (percent of scene):", pct(screen))
     print("lat input (percent):", pct(LAT_BOX))

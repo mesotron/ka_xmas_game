@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Katherine and Alexis' Christmas Adventure: Part 2</title>
+    <meta name="claude:search" content="A hand-drawn point-and-click Christmas adventure told in sketchbook scenes. Click through the story and solve its puzzles: a Ouija board, a junk heap search, a mirror laser puzzle, a cuneiform coordinates puzzle and a hoop house anchor puzzle with a fussy inspector. Black-and-white pen drawings with handwritten lettering.">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="game-container">
+    <img id="bg-image" src="" alt="Scene Background" draggable="false">
+    
+    <img id="back-btn" class="nav-btn" src="images/back_button.png" onclick="Game.prevScene()" draggable="false">
+    <img id="refresh-btn" class="nav-btn" src="images/refresh_button.png" onclick="Game.restartScene()" draggable="false">
+    <img id="next-btn" class="nav-btn" src="images/next_button.png" onclick="Game.nextScene()" draggable="false">
+
+    <div id="minigame-layer">
+        <img id="ouija-instructions" class="overlay-img" src="images/ouija_instructions.png" draggable="false">
+        <img id="ouija-pointer" src="images/ouija_pointer_reduced.png" draggable="false">
+        
+        <img id="rubbish-commentary" class="overlay-img" src="images/junkheap_commentary.png" draggable="false">
+
+        <canvas id="mirror-canvas"></canvas>
+        <div id="mirror-debug"></div>
+
+        <input id="lat-input" class="coord-input" type="text" autocomplete="off" inputmode="numeric" spellcheck="false" aria-label="Latitude" placeholder="__° __' __&quot;">
+        <input id="lon-input" class="coord-input" type="text" autocomplete="off" inputmode="numeric" spellcheck="false" aria-label="Longitude" placeholder="__° __' __&quot;">
+        <button id="read-up-btn" type="button">Read up on cuneiform</button>
+    </div>
+
+    <div id="anchor-game" class="hidden">
+    <div class="wrap">
+      <h1>Hoop house anchors</h1>
+      <p class="lead">"We have to install them at equal intervals not exceeding 6 feet, using as few as possible, except over loamy soil, where they must be exactly 4 feet apart? And not near the water line?"</p>
+
+      <div class="sheet" data-seed="3">
+        <svg id="anc-plan" viewBox="-40 -100 440 326" aria-label="Top-down plan of the hoop house. Click a sidewall to place an anchor."></svg>
+        <p class="hint">click: place anchor; drag: move anchor; move one inch: <kbd>←</kbd>, <kbd>→</kbd>; move 1 ft: <kbd>Shift</kbd> + <kbd>←</kbd>, <kbd>→</kbd>; remove anchor: <kbd>Delete</kbd></p>
+      </div>
+
+      <div class="grid">
+        <div class="sheet reg" data-seed="11" id="anc-reg">
+          <div class="clip" aria-hidden="true"></div>
+          <h2>§ 2A:76-4 Hoop House Ground Anchoring Requirements</h2>
+          <p class="pre">All distances herein are measured between the centers of anchors.</p>
+          <p data-clause="a">(a) <b>Scope and applicability.</b> This section shall apply to all temporary or semi-permanent hoop house structures erected for agricultural production in the State of New Jersey, including but not limited to high tunnels, low tunnels and seasonal structures not exceeding 2,000 square feet.</p>
+          <p data-clause="b">(b) <b>Corners.</b> One (1) ground anchor shall be installed at each corner of the structure, centered upon the corner.</p>
+          <p data-clause="c">(c) <b>Spacing.</b> Along each sidewall, anchors shall be installed at equal intervals not exceeding six (6) feet, using the fewest anchors so permitted.</p>
+          <p data-clause="d">(d) <b>Loamy soils.</b> Notwithstanding subsection (c), over loamy soil, anchors shall be installed exactly four (4) feet apart, commencing at each boundary of the loamy soil as marked by survey stakes. Sidewall on either side of loamy soil shall be treated as a separate run for the purposes of subsection (c).</p>
+          <p data-clause="e">(e) <b>Alignment.</b> Each anchor shall be centered on the sidewall centerline. No anchor shall be installed on an end wall or within the growing area.</p>
+          <p data-clause="f">(f) <b>Utilities.</b> No anchor shall be installed within two (2) feet of a buried utility line.</p>
+          <p data-clause="g">(g) <b>Tolerances.</b> All dimensions herein are subject to a tolerance of plus or minus one (1) inch.</p>
+          <p data-clause="h">(h) <b>Fees.</b> Each re-inspection shall incur a fee of seventy-five dollars ($75.00).</p>
+        </div>
+
+        <div>
+          <div class="sheet panel" data-seed="19">
+            <h3>Selected anchor</h3>
+            <p class="readout" id="anc-readout"></p>
+            <ul class="probs" id="anc-probs"></ul>
+            <div class="pad" id="anc-pad">
+              <button class="btn" data-dx="-192"><span>← 1 ft</span></button>
+              <button class="btn" data-dx="-16"><span>← 1 in</span></button>
+              <button class="btn" data-dx="16"><span>1 in →</span></button>
+              <button class="btn" data-dx="192"><span>1 ft →</span></button>
+              <button class="btn wide" id="anc-del"><span>Pull it up</span></button>
+            </div>
+            <div class="row">
+              <button class="btn big" id="anc-inspect"><span>Request inspection</span></button>
+              <button class="btn" id="anc-reset"><span>Pull up all anchors</span></button>
+            </div>
+            <div id="anc-insp" hidden>
+              <img id="anc-face" src="images/inspector_yelling.png" alt="The inspector, yelling" draggable="false">
+              <div class="bubble" id="anc-verdict"></div>
+            </div>
+            <p class="fees" id="anc-fees"></p>
+          </div>
+
+        </div>
+      </div>
+    </div>
+    </div>
+
+    <div id="numbers-modal" class="sketch-modal hidden" role="dialog" aria-modal="true" aria-label="Proto-cuneiform numbers">
+        <div class="sketch-box">
+            <svg class="sketch-border" aria-hidden="true"></svg>
+            <button type="button" id="numbers-close" class="sketch-close" aria-label="Close"><span>X</span></button>
+            <div class="sketch-content">
+                <img src="images/wiki_numbers.png" alt="Wikipedia, Proto-cuneiform: Numbers. The signs for 1, 10, 60, 600, 3600, 36000 and 216000." draggable="false">
+                <p class="sketch-credit">From Wikipedia, &ldquo;Proto-cuneiform&rdquo;</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="scene-select-modal" class="hidden">
+        <div class="modal-content">
+            <h3>Debug Jump</h3>
+            <select id="scene-dropdown"></select>
+            <button onclick="Game.closeModal()">Cancel</button>
+        </div>
+    </div>
+</div>
+
+<script src="js/engine.js"></script>
+<script src="js/ouija.js"></script>
+<script src="js/rubbish.js"></script>
+<script src="js/mirror_puzzle.js"></script> 
+<script src="js/sketch_modal.js"></script>
+<script src="js/coordinates.js"></script>
+<script src="js/anchors.js"></script>
+<script>
+    // Part 2: a "LAST TIME..." card and a quick recap of the story so far as
+    // picture scenes, then on
+    // from the laptop ("Wikipedia has much to say about cuneiform").
+    const RECAP = ['00', '02', '07', '08', '09', '10', '12'];
+    const fromLaptop = Game.scenes.findIndex(s => s.image === 'images/14.png');
+    Game.scenes = [{ type: 'static', image: 'images/last_time.png' }]
+        .concat(RECAP.map(n => ({ type: 'static', image: `images/${n}.png` })))
+        .concat(Game.scenes.slice(fromLaptop));
+    window.onload = () => Game.init();
+</script>
+
+</body>
+</html>
