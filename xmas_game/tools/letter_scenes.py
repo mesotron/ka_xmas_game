@@ -244,12 +244,95 @@ def scene_hoop_house():
     save(c, "20.png")
 
 
+def regulation_text():
+    """The anchor regulation as the puzzle shows it (index.html, #anc-reg),
+    as (kind, text) pairs, so the page in the drawing never drifts from it."""
+    import html, re
+    page = open(os.path.join(GAME, "index.html"), encoding="utf-8").read()
+    start = page.index('id="anc-reg"')
+    block = page[start:page.index("</div>\n", page.index("</p>", page.index('data-clause="h"')))]
+    out = [("title", html.unescape(re.search(r"<h2>(.*?)</h2>", block).group(1)))]
+    for m in re.finditer(r'<p class="pre">(.*?)</p>|<p data-clause="\w">\((\w)\) <b>(.*?)</b> (.*?)</p>', block, re.S):
+        if m.group(1):
+            out.append(("pre", html.unescape(m.group(1))))
+        else:
+            out.append(("clause", (m.group(2), html.unescape(m.group(3)), html.unescape(m.group(4)))))
+    return out
+
+
+def perspective_coeffs(dst, src):
+    """PIL PERSPECTIVE coefficients mapping output points dst to input points src."""
+    import numpy as np
+    rows, rhs = [], []
+    for (x, y), (u, v) in zip(dst, src):
+        rows.append([x, y, 1, 0, 0, 0, -u * x, -u * y]); rhs.append(u)
+        rows.append([0, 0, 0, x, y, 1, -v * x, -v * y]); rhs.append(v)
+    return list(np.linalg.solve(np.array(rows, float), np.array(rhs, float)))
+
+
+def regulation_page(canvas, quad, page_w=1100, page_h=1000, margin=60):
+    """Type the regulation on a flat page and lay it onto the drawn page.
+    quad: the page's corners in the drawing, clockwise from top left."""
+    mono = os.path.join("/usr/share/fonts/truetype/liberation", "LiberationMono-Regular.ttf")
+    mono_b = os.path.join("/usr/share/fonts/truetype/liberation", "LiberationMono-Bold.ttf")
+    if not os.path.exists(mono):
+        sys.exit("Missing Liberation Mono (apt-get install fonts-liberation)")
+    size = 27
+    reg, bold = ImageFont.truetype(mono, size), ImageFont.truetype(mono_b, size)
+    head = ImageFont.truetype(mono_b, size + 5)
+    page = Image.new("L", (page_w, page_h), 0)       # ink as alpha
+    d = ImageDraw.Draw(page)
+    max_w = page_w - 2 * margin
+    lh = int(size * 1.35)
+    y = margin
+
+    def para(runs, indent=0):
+        """runs: [(text, font)]; wrap word by word across runs."""
+        nonlocal y
+        x = margin + indent
+        for text, f in runs:
+            for word in text.split(" "):
+                if not word:
+                    continue
+                w = d.textlength(word + " ", font=f)
+                if x + d.textlength(word, font=f) > margin + max_w:
+                    x, y = margin + indent, y + lh
+                d.text((x, y), word, font=f, fill=235)
+                if f is bold:   # underline clause titles, as on the clipboard
+                    d.line((x, y + size + 2, x + d.textlength(word, font=f), y + size + 2), fill=235, width=2)
+                x += w
+        y += lh + int(size * 0.5)
+
+    for kind, val in regulation_text():
+        if kind == "title":
+            for line in wrap(val.upper().split(), head, max_w):
+                tw = d.textlength(line, font=head)
+                d.text(((page_w - tw) / 2, y), line, font=head, fill=235)
+                y += int(lh * 1.1)
+            y += int(size * 0.6)
+        elif kind == "pre":
+            para([(val, reg)])
+        else:
+            letter_, title, body = val
+            para([(f"({letter_})", reg), (title, bold), (body, reg)])
+        if y > page_h:
+            break
+
+    src = [(0, 0), (page_w, 0), (page_w, page_h), (0, page_h)]
+    coeffs = perspective_coeffs(quad, src)
+    ink = page.transform(canvas.size, Image.PERSPECTIVE, coeffs, Image.BICUBIC)
+    canvas.paste(Image.new("RGBA", canvas.size, (25, 25, 25, 255)), (0, 0), ink)
+
+
 def scene_inspector():
-    """26: the inspector."""
+    """26: the inspector, with the regulation typed on the pad in front of him."""
     c = load_raw("inspector_wait_a_minute.png")
     letter(c, "NOT SO|FAST", (190, 200, 900, 640), size=190, bold=True)
     letter(c, "NEW JERSEY HAS NEW REGULATIONS THIS YEAR FOR HOOP HOUSE ANCHORS",
            (1560, 960, 2320, 1560), size=105)
+    # The front page of the pad on the desk, inside its drawn edges. Its
+    # bottom runs off the picture, so only the top of the regulation shows.
+    regulation_page(c, [(165, 1150), (1195, 815), (1700, 2120), (540, 2300)])
     save(c, "21.png")
 
 
